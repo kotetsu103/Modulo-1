@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+  <title>Casas - Complexivo</title>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/" style="font-size: 1.5rem;">🏠 Inmoviraria Jose</a>
+    <a class="navbar-brand ms-auto" href="/logout" style="font-size: 1.2rem;">Cerrar sesión</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="text-center mb-4">
+    <h1 class="display-5 text-primary">Propiedades Disponibles</h1>
+    <p class="text-muted">Encuentra tu próxima casa, departamento o arriendo</p>
+  </div>
+
+  <div class="mb-3 text-end" th:if="${role != 'ROLE_USER'}">
+    <a class="btn btn-success" th:href="@{/add-home}">➕ Agregar Propiedad</a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" th:each="home : ${homes}">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+
+          <h5 class="card-title fw-bold text-primary" th:text="${home.address}"></h5>
+          <h6 class="card-subtitle mb-2 text-muted">
+            <i class="bi bi-geo-alt"></i> <span th:text="${home.city}"></span>
+          </h6>
+
+          <span class="badge bg-info mb-2" th:text="${home.category.name}"></span>
+
+          <ul class="list-unstyled mb-3">
+            <li><strong>Precio:</strong> $<span th:text="${home.price}"></span></li>
+            <li><strong>Área:</strong> <span th:text="${home.area}"></span> m²</li>
+            <li><strong>Habitaciones:</strong> <span th:text="${home.rooms}"></span></li>
+            <li><strong>Baños:</strong> <span th:text="${home.bathrooms}"></span></li>
+            <li>
+              <strong>Disponibilidad:</strong>
+              <span th:text="${home.available ? 'Disponible' : 'No disponible'}"
+                    th:classappend="${home.available} ? 'text-success' : 'text-danger'"></span>
+            </li>
+          </ul>
+
+          <p class="card-text text-secondary" th:text="${home.description}"></p>
+        </div>
+
+        <div class="card-footer bg-transparent">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-success">$<span th:text="${home.price}"></span></span>
+
+            <div th:if="${role != 'ROLE_USER'}">
+              <a th:href="@{/home/edit/{id}(id=${home.id})}"
+                 class="btn btn-warning btn-sm">Editar</a>
+              <form th:action="@{/home/delete/{id}(id=${home.id})}"
+                    method="post" class="d-inline"
+                    onsubmit="return confirm('¿Seguro que deseas eliminar esta propiedad?');">
+                <button class="btn btn-danger btn-sm">Eliminar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <title th:text="${home.id == null} ? 'Agregar Propiedad' : 'Editar Propiedad'">Agregar Propiedad</title>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/" style="font-size: 1.5rem;">🏠 Inmoviraria Jose</a>
+    <a class="navbar-brand ms-auto" href="/logout" style="font-size: 1.2rem;">Cerrar sesión</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4" th:text="${home.id == null} ? 'Agregar Propiedad' : 'Editar Propiedad'">Agregar Propiedad</h1>
+
+  <form th:action="@{${home.id == null} ? '/add-home' : '/home/edit/'+${home.id}}"
+        th:object="${home}" method="post">
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <label for="address" class="form-label">Dirección</label>
+        <input th:field="*{address}" type="text" class="form-control" id="address" placeholder="Dirección" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="city" class="form-label">Ciudad</label>
+        <input th:field="*{city}" type="text" class="form-control" id="city" placeholder="Ciudad" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="price" class="form-label">Precio</label>
+        <input th:field="*{price}" type="number" step="0.01" class="form-control" id="price" placeholder="Precio" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="rooms" class="form-label">Habitaciones</label>
+        <input th:field="*{rooms}" type="number" class="form-control" id="rooms" placeholder="Número de habitaciones" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="bathrooms" class="form-label">Baños</label>
+        <input th:field="*{bathrooms}" type="number" class="form-control" id="bathrooms" placeholder="Número de baños" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="area" class="form-label">Área (m²)</label>
+        <input th:field="*{area}" type="number" step="0.01" class="form-control" id="area" placeholder="Área en metros cuadrados" required>
+      </div>
+
+      <div class="col-md-6">
+        <label for="category" class="form-label">Categoría</label>
+        <select th:field="*{category}" class="form-select" id="category" required>
+          <option value="" disabled th:if="${home.category == null}" selected>Selecciona categoría</option>
+          <option th:each="cat : ${categories}"
+                  th:value="${cat.id}"
+                  th:text="${cat.name}"
+                  th:selected="${home.category != null} ? ${cat.id} == ${home.category.id} : false">
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label for="available" class="form-label">Disponibilidad</label>
+        <select th:field="*{available}" class="form-select" id="available" required>
+          <option th:value="true" th:text="'Disponible'"></option>
+          <option th:value="false" th:text="'No disponible'"></option>
+        </select>
+      </div>
+
+      <div class="col-12">
+        <label for="description" class="form-label">Descripción</label>
+        <textarea th:field="*{description}" class="form-control" id="description" rows="3" placeholder="Descripción de la propiedad" required></textarea>
+      </div>
+
+    </div>
+
+    <div class="mt-4 text-center">
+      <button type="submit" class="btn btn-success px-5">
+        <span th:text="${home.id == null} ? 'Guardar Propiedad' : 'Actualizar Propiedad'">Guardar Propiedad</span>
+      </button>
+      <a th:href="@{/'/'}" class="btn btn-secondary px-5 ms-2">Cancelar</a>
+    </div>
+
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>
